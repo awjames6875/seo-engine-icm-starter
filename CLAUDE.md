@@ -14,11 +14,16 @@ warn before destructive or paid actions · tables and lists · say what good loo
 | --- | --- | --- |
 | `01_audit-the-site/` | 60% SCRIPT | Crawl any URL, merge SEO data, write the audit and the plan. |
 | `02_find-what-to-write/` | 30% DATA | Keyword and question data, scored. The owner picks one topic. |
-| `03_write-the-article/` | 10% AI | Draft in the owner's voice from their facts. The one AI room. |
+| `03_write-the-article/` | 10% AI | Draft in the owner's voice from their facts. The article AI room. |
 | `04_expert-reviews-it/` | 60% SCRIPT | Flag risky claims. A subject expert signs off. |
 | `05_add-search-markup/` | 60% SCRIPT | Post file, FAQ, author and reviewedBy, llms.txt line, links. |
 | `06_publish-to-the-blog/` | 60% SCRIPT | Write the post to the site repo branch. Preview build. |
 | `07_see-what-worked/` | 30% DATA | Weekly rank, clicks and AI visibility. Feeds room 02. |
+| `08_make-the-carousel-and-pin/` | 60% SCRIPT | Copy 7 approved lines onto slides, render the carousel and the pin. |
+| `09_write-the-short-and-captions/` | 10% AI | Short script and platform captions from the approved article. The social AI room. |
+| `10_make-the-voice-and-sound/` | 60% SCRIPT | Free local voice, word timing, sound effects, music bed. |
+| `11_render-the-short/` | 60% SCRIPT | Build the scenes, render the vertical video. AWS render is paid. |
+| `12_post-everywhere/` | 60% SCRIPT | Dry run, then post through GoHighLevel. Brand-aware. |
 | `_shared/` | — | Client config, truth rules, voice, status/doctor/sweep scripts. |
 
 ## Route by what just happened
@@ -30,6 +35,11 @@ warn before destructive or paid actions · tables and lists · say what good loo
 | draft approved | `04_expert-reviews-it/CONTEXT.md` | the expert signs off |
 | expert signed off | `05_add-search-markup/CONTEXT.md` | flows straight on |
 | markup built | `06_publish-to-the-blog/CONTEXT.md` | the owner approves the preview and merges |
+| expert signed off (social) | `08_make-the-carousel-and-pin/CONTEXT.md` | Adam looks at the images |
+| carousel approved | `09_write-the-short-and-captions/CONTEXT.md` | Adam approves the words |
+| script approved | `10_make-the-voice-and-sound/CONTEXT.md` | Adam listens |
+| audio approved | `11_render-the-short/CONTEXT.md` | Adam watches (ask before the paid render) |
+| short approved and blog live | `12_post-everywhere/CONTEXT.md` | Adam's yes for that slug, every time |
 | it is Sunday (autopilot) | `_shared/autopilot-sunday.md`, replies via `_shared/autopilot-check.md` | Adam's and Apollo's email yes |
 | asked for the weekly report | `07_see-what-worked/CONTEXT.md` | the owner skims the report |
 | asked for status | `py _shared/status.py` | report what it prints |
@@ -55,4 +65,4 @@ Run conventions, stable vs. per-run material, and review status: `CONTEXT.md`.
 - The room list lives in this file only. Never repeat it in `CONTEXT.md`.
 - Python runs as `py` on Windows (`python3` on Mac/Linux).
 
-Last updated: 2026-11-14
+Last updated: 2026-11-23

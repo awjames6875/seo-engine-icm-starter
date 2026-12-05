@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ROOM_PREFIXES = tuple(f"0{number}_" for number in range(1, 8))
+ROOM_PREFIXES = tuple(f"{number:02d}_" for number in range(1, 13))
 
 
 def readReviewStatus(runFolder):
