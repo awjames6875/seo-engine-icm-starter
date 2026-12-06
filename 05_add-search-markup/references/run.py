@@ -60,7 +60,8 @@ def extractFaq(body):
     pairs = []
     for block in re.split(r"^### ", section.group(1), flags=re.M)[1:]:
         question, _, answer = block.partition("\n")
-        pairs.append({"question": question.strip(), "answer": " ".join(answer.split())})
+        plainAnswer = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", answer)
+        pairs.append({"question": question.strip(), "answer": " ".join(plainAnswer.split())})
     if not pairs:
         sys.exit("The '## FAQ' section has no '### question' entries.")
     return pairs
